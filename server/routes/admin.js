@@ -14,7 +14,8 @@ export default function admin(ctx) {
   // Un vânzător demo cu 3 bilete Rock Days VIP (categorie sold-out), 2 listate la revânzare.
   const SELLER = 'vanzator.demo@nibiru.test';
   if (process.env.SEED_DEMO !== '0' && !store.find('users', (u) => u.email === SELLER)) {
-    const seller = ensureUserFields(store.insert('users', { id: uid(), email: SELLER, firstName: 'Vânzător', lastName: 'Demo', phone: '', passwordHash: bcrypt.hashSync('demo-parola-123', 8), createdAt: new Date().toISOString(), demo: true }));
+    // ID fix (ca la celelalte conturi demo), ca logarea să fie valabilă pe orice instanță
+    const seller = ensureUserFields(store.insert('users', { id: 'demo-vanzator-demo', email: SELLER, firstName: 'Vânzător', lastName: 'Demo', phone: '', passwordHash: bcrypt.hashSync('demo-parola-123', 8), createdAt: new Date().toISOString(), demo: true }));
     const ev = ctx.events.find((e) => e.slug === 'rock-days-2027');
     const tier = ev.tiers.find((t) => t.id === 'vip');
     const inv = inventory(ev, 'vip');

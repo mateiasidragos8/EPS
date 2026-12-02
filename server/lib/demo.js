@@ -20,6 +20,12 @@ export const DEMO_ACCOUNTS = [
   { email: 'vanzator.demo@nibiru.test', firstName: 'Vânzător', lastName: 'Demo', role: null, label: 'Cumpărător cu bilete la revânzare', hint: 'Are deja 3 bilete VIP, 2 listate la revânzare' },
 ];
 
+/**
+ * ID fix pentru fiecare cont demo: pe Vercel pot rula mai multe instanțe, fiecare cu propria memorie;
+ * cu ID-uri fixe, tokenul de logare primit de la o instanță e valid și pe celelalte.
+ */
+export const demoUserId = (email) => `demo-${email.split('@')[0].replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
+
 export function seedDemoAccounts() {
   if (!DEMO_MODE) return;
   seedTenants();
@@ -28,7 +34,7 @@ export function seedDemoAccounts() {
     let u = store.find('users', (x) => x.email === a.email);
     if (!u) {
       u = store.insert('users', {
-        id: uid(),
+        id: demoUserId(a.email),
         email: a.email,
         firstName: a.firstName,
         lastName: a.lastName,

@@ -1,0 +1,796 @@
+/* =====================================================================
+   Portal organizator: înscriere, panou, eveniment, casa de bilete; upgrade, anulare, bilet public
+   ===================================================================== */
+
+/* ------------------------------------------------------------ înscriere */
+.onb-hero {
+  text-align: center;
+}
+.onb-steps-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 12px;
+}
+.onb-preview {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.onb-preview-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--grad-soft);
+  margin-bottom: 4px;
+}
+.onb {
+  padding-top: 24px;
+  display: grid;
+  gap: 18px;
+}
+.onb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.onb-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.onb-progress {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 6px;
+}
+.onb-progress li button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.onb-progress li button:disabled {
+  cursor: default;
+}
+.onb-progress li span {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+}
+.onb-progress li em {
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.onb-progress li.is-current button {
+  color: var(--text);
+  border-color: var(--pink);
+  background: rgba(255, 46, 136, 0.08);
+}
+.onb-progress li.is-current span {
+  background: var(--pink);
+  color: #fff;
+}
+.onb-progress li.is-done button {
+  color: var(--muted);
+}
+.onb-progress li.is-done span {
+  background: var(--ok);
+  color: #0b0717;
+}
+.onb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+.onb-card {
+  gap: 16px;
+}
+.onb-suffix {
+  white-space: nowrap;
+}
+.onb-palettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.onb-palette {
+  display: inline-flex;
+  padding: 6px;
+  gap: 4px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+}
+.onb-palette i {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.onb-palette.is-on {
+  border-color: var(--text);
+}
+.onb-tier {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.onb-tier .field input,
+.onb-tier .field textarea {
+  min-height: 42px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.onb-tier .field textarea {
+  min-height: 60px;
+}
+.onb-tier-del {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.onb-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.onb-preview-card {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  display: grid;
+}
+.onb-poster {
+  height: 180px;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+.onb-preview-body {
+  padding: 14px 16px;
+  display: grid;
+  gap: 6px;
+}
+.onb-preview-card > .linklike {
+  padding: 0 16px 14px;
+  text-align: left;
+}
+.onb-done {
+  margin-top: 60px;
+}
+.onb-done-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------ panou + eveniment */
+.org {
+  padding-top: 28px;
+  display: grid;
+  gap: 18px;
+}
+.org-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.org-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.org-brand .swatches i {
+  width: 14px;
+  height: 40px;
+}
+.org-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.org-actions select {
+  min-height: 44px;
+  padding: 8px 40px 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+}
+.org-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+.org-money {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.org-money strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.org-inline {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.org-inline select {
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+}
+.org-events {
+  display: grid;
+  gap: 10px;
+}
+.org-event {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px 12px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.org-event-art {
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.org-event-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.org-event-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.org-tier {
+  display: grid;
+  gap: 6px;
+  padding: 8px 0;
+}
+.notice.is-bad-notice {
+  background: rgba(255, 84, 112, 0.08);
+  border-color: rgba(255, 84, 112, 0.35);
+  color: #ffc9d2;
+}
+.notice.is-bad-notice > svg {
+  color: var(--danger);
+}
+
+/* ------------------------------------------------------------ casa de bilete (telefon) */
+.bo {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.bo-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(7, 6, 13, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.bo-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bo-title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bo-head select {
+  max-width: 44%;
+  min-height: 40px;
+  padding: 6px 34px 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.bo-body {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 14px 24px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.bo-empty {
+  padding: 40px 16px;
+  text-align: center;
+}
+.bo-card {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--bg-3);
+  border: 1px solid var(--line-2);
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+.bo-card .field {
+  text-align: left;
+}
+.bo-opt {
+  --c: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-2);
+  border-left: 5px solid var(--c);
+  background: var(--surface);
+}
+.bo-opt.is-on {
+  background: var(--grad-soft);
+  border-color: rgba(255, 46, 136, 0.5);
+  border-left-color: var(--c);
+}
+.bo-opt-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.bo-opt-main strong {
+  font-size: 17px;
+}
+.bo-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bo-stepper button {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.bo-stepper button:disabled {
+  opacity: 0.35;
+}
+.bo-stepper output {
+  min-width: 32px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.bo-customer-toggle {
+  justify-self: start;
+}
+.bo-customer {
+  display: grid;
+  gap: 8px;
+}
+.bo-customer input {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+}
+.bo-delivery {
+  justify-self: start;
+}
+.bo-delivery button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bo-foot {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(13, 11, 23, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line-2);
+}
+.bo-foot > * {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.bo-total {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.bo-pay {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.bo-pay-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 10px 6px;
+  border-radius: 16px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.bo-pay-btn.is-tap {
+  background: var(--grad);
+  border-color: transparent;
+  color: #fff;
+}
+.bo-pay-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bo-close {
+  justify-self: center;
+  width: auto !important;
+}
+.bo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(7, 6, 13, 0.85);
+  backdrop-filter: blur(8px);
+}
+.bo-nfc {
+  justify-self: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--grad-soft);
+  animation: nfc-pulse 1.2s ease-out infinite;
+}
+@keyframes nfc-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 46, 136, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 36px rgba(255, 46, 136, 0);
+  }
+}
+.bo-amount {
+  font-family: var(--font-display);
+  font-size: 34px;
+  margin: 0;
+}
+.bo-quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.bo-change {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--ok);
+  margin: 0;
+  min-height: 1.3em;
+}
+.bo-done {
+  justify-items: center;
+}
+.bo-tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.bo-ticket {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff;
+  color: #0b0717;
+}
+.bo-ticket img {
+  width: 180px;
+  height: 180px;
+}
+@media print {
+  .bo-tickets,
+  .bo-tickets * {
+    visibility: visible;
+  }
+  .bo-tickets {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .bo-ticket {
+    break-inside: avoid;
+    margin: 0 auto 16px;
+    width: 72mm;
+    border: 1px dashed #999;
+  }
+}
+
+/* ------------------------------------------------------------ client: upgrade, anulare, bilet public */
+.upg {
+  display: grid;
+  gap: 10px;
+}
+.upg-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+}
+.upg-auction {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--line-2);
+}
+.refund-card {
+  margin-top: 40px;
+}
+.refund-options {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.refund-opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.refund-opt:hover {
+  border-color: var(--pink);
+  background: rgba(255, 46, 136, 0.06);
+}
+.refund-opt > span {
+  display: flex;
+  flex-direction: column;
+}
+.voucher-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.public-ticket {
+  display: grid;
+  gap: 10px;
+  padding-top: 32px;
+}
+.public-ticket p {
+  margin: 0;
+}
+.event-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+.event-status.is-cancelled {
+  background: rgba(255, 84, 112, 0.15);
+  border: 1px solid rgba(255, 84, 112, 0.45);
+  color: #ffd3da;
+}
+.event-status.is-postponed {
+  background: rgba(255, 190, 11, 0.12);
+  border: 1px solid rgba(255, 190, 11, 0.4);
+  color: #ffe3a3;
+}
+.status-chip {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.status-chip.is-cancelled {
+  background: var(--danger);
+  color: #fff;
+}
+.status-chip.is-postponed {
+  background: #ffbe0b;
+  color: #0b0717;
+}
+
+@media (max-width: 960px) {
+  .onb-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .onb-preview-card {
+    position: static;
+    order: -1;
+  }
+  .onb-poster {
+    height: 120px;
+  }
+}
+@media (max-width: 640px) {
+  .onb-progress li em {
+    display: none;
+  }
+  .onb-progress li button {
+    justify-content: center;
+  }
+  .org-event {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .org-event-art {
+    width: 56px;
+    height: 56px;
+  }
+  .org-event-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .bo-stepper button {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* ------------------------------------------------------------ check-in organizator, mesaje */
+.scanner-orgs {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.scanner-login > form {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.scan-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+.scan-meter {
+  flex: 1 1 140px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(61, 245, 194, 0.18);
+  overflow: hidden;
+}
+.scan-meter i {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+}
+.scan-recent {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.msg-preview {
+  white-space: pre-wrap;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

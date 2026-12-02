@@ -1,0 +1,103 @@
+/* Caseta „Conturi de test” afișată pe paginile de login în modul demo */
+.demo-accounts {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--grad-soft);
+  text-align: left;
+}
+.demo-accounts-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.demo-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #111;
+}
+.demo-intro {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.demo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.demo-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.demo-label {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+.demo-hint {
+  font-size: 12px;
+  color: var(--dim);
+}
+.demo-copy {
+  all: unset;
+  cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--cyan);
+  overflow-wrap: anywhere;
+}
+.demo-copy:hover {
+  text-decoration: underline;
+}
+.demo-copy:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.demo-enter {
+  flex-shrink: 0;
+}
+.demo-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+@media (max-width: 480px) {
+  .demo-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .demo-enter {
+    width: 100%;
+  }
+}
+
+.onb-demo {
+  max-width: 560px;
+  margin: 28px auto 0;
+}
+.scanner-login .demo-accounts {
+  margin-top: 14px;
+}

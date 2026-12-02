@@ -1,0 +1,8 @@
+node_modules
+client/dist
+docs/prezentare
+server/storage
+server/loadtest/results
+*.log
+.env
+.env.*

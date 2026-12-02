@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "concurrently -k -n api,web -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
-    "start": "npm run start -w server"
+    "start": "npm run start -w server",
+    "loadtest": "node server/loadtest/queue-sim.mjs --users 10000 --stock 5000 --batch 1000 --window 30000"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Cookie } from 'lucide-react';
 import { storage } from '../lib/api.js';
+import { t } from '../lib/i18n.js';
 
 const DEFAULT = { necessary: true, stats: false, marketing: false };
 
@@ -21,6 +22,7 @@ export default function CookieBanner() {
 
   const save = (p) => {
     storage.set('nb_cookies', { ...p, necessary: true, savedAt: Date.now() });
+    window.dispatchEvent(new Event('nb:consent')); // pixelii se încarcă doar acum, după acord
     setPrefs(p);
     setOpen(false);
     setCustom(false);
@@ -28,16 +30,16 @@ export default function CookieBanner() {
 
   if (!open) return null;
   return (
-    <div className="cookie" role="dialog" aria-label="Preferințe cookies">
+    <div className="cookie" role="dialog" aria-label={t('Preferințe cookies')}>
       <div className="cookie-head">
         <span className="cookie-icon">
           <Cookie size={20} />
         </span>
         <div>
-          <strong>Folosim cookies</strong>
+          <strong>{t('Folosim cookies')}</strong>
           <p className="muted small">
-            Pentru ca site-ul să funcționeze și, cu acordul tău, pentru statistici și marketing. Detalii în{' '}
-            <Link to="/legal/cookies">Politica de cookies</Link>.
+            {t('Pentru ca site-ul să funcționeze și, cu acordul tău, pentru statistici și marketing. Detalii în')}{' '}
+            <Link to="/legal/cookies">{t('Politica de cookies')}</Link>.
           </p>
         </div>
       </div>
@@ -50,8 +52,8 @@ export default function CookieBanner() {
           ].map(([k, title, desc]) => (
             <label key={k} className="toggle-row">
               <span>
-                <strong>{title}</strong>
-                <span className="dim small">{desc}</span>
+                <strong>{t(title)}</strong>
+                <span className="dim small">{t(desc)}</span>
               </span>
               <input
                 type="checkbox"
@@ -67,18 +69,18 @@ export default function CookieBanner() {
       <div className="cookie-actions">
         {custom ? (
           <button className="btn btn-ghost btn-sm" onClick={() => save(prefs)}>
-            Salvează preferințele
+            {t('Salvează preferințele')}
           </button>
         ) : (
           <button className="btn btn-ghost btn-sm" onClick={() => setCustom(true)}>
-            Personalizează
+            {t('Personalizează')}
           </button>
         )}
         <button className="btn btn-ghost btn-sm" onClick={() => save(DEFAULT)}>
-          Doar necesare
+          {t('Doar necesare')}
         </button>
         <button className="btn btn-primary btn-sm" onClick={() => save({ necessary: true, stats: true, marketing: true })}>
-          Accept toate
+          {t('Accept toate')}
         </button>
       </div>
     </div>

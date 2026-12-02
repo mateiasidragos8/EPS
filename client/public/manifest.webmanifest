@@ -1,0 +1,10 @@
+{
+  "name": "NIBIRU",
+  "short_name": "NIBIRU",
+  "description": "Bilete, Promenada și festivalurile NIBIRU — cu bilete care funcționează offline.",
+  "start_url": "/profil",
+  "display": "standalone",
+  "background_color": "#07060d",
+  "theme_color": "#07060d",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

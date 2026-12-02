@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin, Youtube, Music2 } from 'lucide-react';
 import { Logo } from './Header.jsx';
+import { useTenant } from '../context/TenantContext.js';
+import { t } from '../lib/i18n.js';
 
 const COLS = [
   {
@@ -12,6 +14,17 @@ const COLS = [
       ['Berăria NIBIRU', '/location/the-beer-garden'],
       ['Calendar', '/calendar'],
       ['Hartă', '/harta'],
+    ],
+  },
+  {
+    title: 'Platforma',
+    links: [
+      ['Presale & drop-uri', '/presale'],
+      ['Revânzare oficială', '/revanzare'],
+      ['Pachete Journey', '/pachete'],
+      ['Squad Mode', '/squad'],
+      ['Fan Ambassador', '/ambasador'],
+      ['Asistent AI', '/asistent'],
     ],
   },
   {
@@ -30,7 +43,8 @@ const COLS = [
     links: [
       ['Contact clienți', '/contact'],
       ['Business & parteneriate', '/contact/business'],
-      ['Acreditare presă', 'https://presa.nibiru.net/'],
+      ['Vinde bilete cu NIBIRU', '/organizator/nou'],
+      ['Acreditare presă & voluntari', '/acreditare'],
       ['help@nibiru.net', 'mailto:help@nibiru.net'],
     ],
   },
@@ -63,25 +77,26 @@ const A = ({ to, children }) =>
   );
 
 export default function Footer() {
+  const tenant = useTenant();
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-cta">
           <div>
-            <span className="eyebrow">24 iunie – 5 septembrie 2027</span>
+            <span className="eyebrow">{t('24 iunie – 5 septembrie 2027')}</span>
             <h2 className="display-md">
-              Vara ta începe <span className="grad-text">cu o rezervare.</span>
+              {t('Vara ta începe')} <span className="grad-text">{t('cu o rezervare.')}</span>
             </h2>
           </div>
           <Link to="/events" className="btn btn-primary btn-lg">
-            Cumpără bilete
+            {t('Cumpără bilete')}
           </Link>
         </div>
 
         <div className="footer-grid">
           <div className="footer-brand">
             <Logo size="lg" />
-            <p className="muted">Făcut de români care au crezut că se poate. Costinești · România.</p>
+            <p className="muted">{t('Făcut de români care au crezut că se poate. Costinești · România.')}</p>
             <div className="social">
               {SOCIAL.map(([Icon, label, href]) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="icon-btn">
@@ -92,11 +107,11 @@ export default function Footer() {
           </div>
           {COLS.map((c) => (
             <div key={c.title} className="footer-col">
-              <h4>{c.title}</h4>
+              <h4>{t(c.title)}</h4>
               <ul>
                 {c.links.map(([l, to]) => (
                   <li key={l}>
-                    <A to={to}>{l}</A>
+                    <A to={to}>{t(l)}</A>
                   </li>
                 ))}
               </ul>
@@ -108,11 +123,11 @@ export default function Footer() {
           <div className="legal-links">
             {LEGAL.map(([l, to]) => (
               <Link key={to} to={to}>
-                {l}
+                {t(l)}
               </Link>
             ))}
             <button type="button" className="linklike" onClick={() => window.dispatchEvent(new Event('nb:cookies'))}>
-              Preferințe cookies
+              {t('Preferințe cookies')}
             </button>
           </div>
           <div className="legal-badges">
@@ -123,7 +138,9 @@ export default function Footer() {
               SOL · ODR
             </a>
           </div>
-          <p className="dim small">© {new Date().getFullYear()} Nibiru. Toate drepturile rezervate. · Ticketing powered by Event Platform Systems.</p>
+          <p className="dim small">
+            © {new Date().getFullYear()} {tenant ? `${tenant.name} · ${t('Magazin oficial powered by NIBIRU Ticketing')}` : t('Nibiru. Toate drepturile rezervate. · Ticketing powered by Event Platform Systems.')}
+          </p>
         </div>
       </div>
       <div className="footer-word" aria-hidden="true">

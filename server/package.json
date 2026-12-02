@@ -5,10 +5,11 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "dev": "node --watch-path=. index.js",
+    "dev": "node --watch-path=./lib --watch-path=./routes --watch-path=./data --watch-path=./index.js index.js",
     "start": "node index.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "bcryptjs": "^2.4.3",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2"

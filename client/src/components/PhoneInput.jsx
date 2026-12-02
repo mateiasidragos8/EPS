@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js';
 export const DIAL_CODES = [
   ['RO', '+40', 'România'],
   ['MD', '+373', 'Republica Moldova'],
@@ -33,7 +34,7 @@ export const DIAL_CODES = [
 export default function PhoneInput({ dial, phone, onDial, onPhone, invalid }) {
   return (
     <div className={`phone-input ${invalid ? 'is-invalid' : ''}`}>
-      <select value={dial} onChange={(e) => onDial(e.target.value)} aria-label="Prefix țară">
+      <select value={dial} onChange={(e) => onDial(e.target.value)} aria-label={t('Prefix țară')}>
         {DIAL_CODES.map(([iso, code, name]) => (
           <option key={iso} value={code}>
             {iso} {code} — {name}

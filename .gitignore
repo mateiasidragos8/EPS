@@ -1,7 +1,11 @@
 node_modules/
 client/dist/
 server/storage/
+server/loadtest/results/
 *.log
 .env
 .env.*
 .DS_Store
+# prezentarea și video-urile rămân doar local (repo public)
+docs/prezentare/
+.vercel

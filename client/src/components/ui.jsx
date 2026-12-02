@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Minus, Plus, X } from 'lucide-react';
+import { t } from '../lib/i18n.js';
 
 export function SectionHead({ eyebrow, title, desc, action, align = 'left' }) {
   return (
@@ -22,11 +23,11 @@ export function SectionHead({ eyebrow, title, desc, action, align = 'left' }) {
 export function Stepper({ value, onChange, min = 1, max = 10, label }) {
   return (
     <div className="stepper" role="group" aria-label={label}>
-      <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label="Scade">
+      <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={t('Scade')}>
         <Minus size={16} />
       </button>
       <output aria-live="polite">{value}</output>
-      <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label="Crește">
+      <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={t('Crește')}>
         <Plus size={16} />
       </button>
     </div>
@@ -98,11 +99,11 @@ export function Countdown({ to, compact = false }) {
     ['sec', Math.floor(diff / 1000) % 60],
   ];
   return (
-    <div className={`countdown ${compact ? 'is-compact' : ''}`} aria-label="Timp rămas">
+    <div className={`countdown ${compact ? 'is-compact' : ''}`} aria-label={t('Timp rămas')}>
       {parts.map(([label, v]) => (
         <div key={label} className="cd-cell">
           <strong>{String(v).padStart(2, '0')}</strong>
-          <span>{label}</span>
+          <span>{t(label)}</span>
         </div>
       ))}
     </div>
@@ -148,11 +149,11 @@ export function Check({ checked, onChange, children, error }) {
   );
 }
 
-export function Loader({ label = 'Se încarcă…' }) {
+export function Loader({ label }) {
   return (
     <div className="loader" role="status">
       <span className="loader-orb" />
-      <span>{label}</span>
+      <span>{label || t('Se încarcă…')}</span>
     </div>
   );
 }
@@ -160,7 +161,7 @@ export function Loader({ label = 'Se încarcă…' }) {
 export function ErrorState({ error, children }) {
   return (
     <div className="empty-state">
-      <h3 className="h4">{error?.status === 404 ? 'Nu am găsit ce cauți' : 'Ceva n-a mers bine'}</h3>
+      <h3 className="h4">{error?.status === 404 ? t('Nu am găsit ce cauți') : t('Ceva n-a mers bine')}</h3>
       <p className="muted">{error?.message}</p>
       {children}
     </div>

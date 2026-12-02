@@ -5,6 +5,7 @@ import { useApi } from '../lib/api.js';
 import EventCard from '../components/EventCard.jsx';
 import { Chip, Loader, ErrorState, Marquee } from '../components/ui.jsx';
 import { FestivalCard } from './Home.jsx';
+import { t } from '../lib/i18n.js';
 
 const TABS = [
   ['all', 'Toate'],
@@ -30,13 +31,13 @@ export default function Events() {
 
   // debounce căutare -> URL
   useEffect(() => {
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       const next = new URLSearchParams(params);
       if (q) next.set('q', q);
       else next.delete('q');
       if (next.toString() !== params.toString()) setParams(next, { replace: true });
     }, 250);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setParam = (key, value) => {
@@ -63,13 +64,13 @@ export default function Events() {
     <div className="page">
       <section className="page-hero compact">
         <div className="container">
-          <span className="eyebrow">Bilete · Sezonul 2027</span>
+          <span className="eyebrow">{t('Bilete · Sezonul 2027')}</span>
           <h1 className="display-lg">
-            74 de zile. <span className="grad-text">Sute de evenimente.</span>
+            {t('74 de zile.')} <span className="grad-text">{t('Sute de evenimente.')}</span>
           </h1>
           <div className="btn-row">
             <Link to="/calendar" className="btn btn-glass">
-              <CalendarDays size={18} /> Vezi calendarul complet
+              <CalendarDays size={18} /> {t('Vezi calendarul complet')}
             </Link>
           </div>
         </div>
@@ -80,8 +81,8 @@ export default function Events() {
           <div className="container">
             <div className="section-head">
               <div>
-                <span className="eyebrow">Ce urmează în 2027</span>
-                <h2 className="h2">Festivaluri</h2>
+                <span className="eyebrow">{t('Ce urmează în 2027')}</span>
+                <h2 className="h2">{t('Festivaluri')}</h2>
               </div>
             </div>
             <div className="fest-grid">
@@ -99,35 +100,35 @@ export default function Events() {
             <div className="chips-scroll">
               {TABS.map(([v, l]) => (
                 <Chip key={v} active={category === v} onClick={() => setParam('category', v)}>
-                  {l}
+                  {t(l)}
                 </Chip>
               ))}
             </div>
             <div className="filter-controls">
               <label className="search">
                 <Search size={18} />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Caută artist, festival…" aria-label="Caută evenimente" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Caută artist, festival…')} aria-label={t('Caută evenimente')} />
                 {q && (
-                  <button type="button" onClick={() => setQ('')} aria-label="Șterge căutarea">
+                  <button type="button" onClick={() => setQ('')} aria-label={t('Șterge căutarea')}>
                     <X size={16} />
                   </button>
                 )}
               </label>
-              <select value={month} onChange={(e) => setParam('month', e.target.value)} aria-label="Lună">
+              <select value={month} onChange={(e) => setParam('month', e.target.value)} aria-label={t('Lună')}>
                 {MONTHS.map(([v, l]) => (
                   <option key={v} value={v}>
-                    {l}
+                    {t(l)}
                   </option>
                 ))}
               </select>
-              <select value={sort} onChange={(e) => setParam('sort', e.target.value)} aria-label="Sortare">
-                <option value="date">După dată</option>
-                <option value="price">Preț crescător</option>
+              <select value={sort} onChange={(e) => setParam('sort', e.target.value)} aria-label={t('Sortare')}>
+                <option value="date">{t('După dată')}</option>
+                <option value="price">{t('Preț crescător')}</option>
               </select>
             </div>
           </div>
 
-          <p className="result-count muted">{loading ? 'Se caută…' : `${data?.total ?? 0} evenimente`}</p>
+          <p className="result-count muted">{loading ? t('Se caută…') : `${data?.total ?? 0} ${t('evenimente')}`}</p>
 
           {error ? (
             <ErrorState error={error} />
@@ -135,10 +136,10 @@ export default function Events() {
             <Loader />
           ) : data?.items.length === 0 ? (
             <div className="empty-state">
-              <h3 className="h4">Niciun eveniment găsit</h3>
-              <p className="muted">Încearcă alt filtru sau caută după alt artist.</p>
+              <h3 className="h4">{t('Niciun eveniment găsit')}</h3>
+              <p className="muted">{t('Încearcă alt filtru sau caută după alt artist.')}</p>
               <button className="btn btn-glass" onClick={() => { setQ(''); setParams({}, { replace: true }); }}>
-                Resetează filtrele
+                {t('Resetează filtrele')}
               </button>
             </div>
           ) : (

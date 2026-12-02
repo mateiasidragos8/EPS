@@ -1,0 +1,429 @@
+/* =====================================================================
+   Limbă & monedă, acreditări (cont, formular, panou, scanner), decontări
+   ===================================================================== */
+
+/* ------------------------------------------------------------ selector limbă / monedă */
+.locale {
+  position: relative;
+}
+.icon-btn.locale-btn {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  padding: 0 12px;
+  gap: 6px;
+  border-radius: 999px;
+}
+.locale-code {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.locale-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 60;
+  width: 290px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-3);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 8px;
+}
+.locale-inline {
+  display: grid;
+  gap: 8px;
+  padding: 16px 0;
+}
+.locale-title {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
+.locale-langs {
+  display: flex;
+  gap: 6px;
+}
+.locale-opt {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.locale-opt.is-active {
+  color: var(--text);
+  background: var(--surface-3);
+  border-color: var(--text);
+}
+.locale-select {
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.locale-note {
+  margin: 4px 0 0;
+}
+.acc-back {
+  margin: 0 0 14px;
+}
+.fx-note {
+  margin: 4px 0 0;
+}
+.warn-text {
+  color: #ffd98a;
+}
+.bad-text {
+  color: #ffb3c0;
+}
+
+/* ------------------------------------------------------------ acreditare în cont */
+.acc-card {
+  --acc: #7c5cff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  color: #0b0717;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.acc-band {
+  padding: 16px 18px 14px;
+  background: var(--acc);
+  color: #0b0717;
+  display: grid;
+  gap: 2px;
+}
+.acc-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.acc-cat {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.1;
+}
+.acc-event {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.acc-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.acc-body .dim {
+  color: #5b5670;
+}
+.acc-name {
+  font-size: 18px;
+}
+.acc-zones {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.acc-zones li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1eff7;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.acc-zones i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  outline: 1px solid rgba(11, 7, 23, 0.25);
+}
+.acc-card.is-revoked .acc-band {
+  filter: grayscale(1);
+}
+.acc-revoked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fde7ea;
+  color: #8a1c2c;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------------ formular public */
+.acc-events {
+  display: grid;
+  gap: 10px;
+}
+.acc-event-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.acc-event-card:hover {
+  border-color: var(--line-2);
+  background: var(--surface-2);
+}
+.acc-event-card > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.acc-event-art {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.acc-cats {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.acc-cat-opt {
+  --acc: #7c5cff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  cursor: pointer;
+}
+.acc-cat-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.acc-cat-opt svg {
+  color: var(--acc);
+  flex: none;
+}
+.acc-cat-opt > span {
+  display: flex;
+  flex-direction: column;
+}
+.acc-cat-opt.is-on {
+  border-color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+}
+.acc-cat-opt:focus-within {
+  box-shadow: 0 0 0 3px rgba(255, 46, 136, 0.25);
+}
+
+/* ------------------------------------------------------------ panou acreditări */
+.acc-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--acc, #7c5cff);
+  color: #0b0717;
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+.acc-request,
+.acc-row {
+  border-left: 4px solid var(--acc, #7c5cff);
+  gap: 8px;
+}
+.acc-request p,
+.acc-row p {
+  margin: 0;
+}
+.acc-row.is-revoked {
+  opacity: 0.6;
+}
+.zone-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.zone-chip {
+  --z: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.zone-chip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--z);
+}
+.zone-chip.is-on {
+  color: var(--text);
+  border-color: var(--z);
+  background: color-mix(in srgb, var(--z) 14%, transparent);
+}
+.zone-chip.is-on i {
+  background: var(--z);
+}
+.acc-search {
+  min-height: 42px;
+  max-width: 320px;
+}
+.acc-config li {
+  grid-template-columns: 32px minmax(0, 1fr) 96px 28px;
+}
+.acc-cat-edit {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--acc, #7c5cff);
+}
+.input-group > .color-input {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  flex: none;
+}
+.chip .badge.static {
+  margin-left: 4px;
+}
+
+/* ------------------------------------------------------------ scanner pe zone */
+.scanner-head {
+  flex-wrap: wrap;
+}
+.scanner-head .scanner-zone {
+  font-weight: 700;
+}
+.scan-acc {
+  --acc: #7c5cff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border-top: 6px solid var(--acc);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 16px;
+}
+.scan-acc small {
+  opacity: 0.8;
+}
+
+/* ------------------------------------------------------------ decontări */
+.payees td {
+  vertical-align: middle;
+}
+.ledger li {
+  padding: 8px 0;
+}
+.statement {
+  display: grid;
+  gap: 14px;
+}
+.statement-head {
+  align-items: flex-start;
+  gap: 12px;
+}
+.statement-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.statement-total {
+  padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .statement,
+  .statement * {
+    visibility: visible;
+  }
+  .statement {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+    color: #000;
+    background: #fff;
+  }
+  .statement .dim,
+  .statement th {
+    color: #444;
+  }
+  .no-print {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .locale:not(.locale-inline) {
+    display: none;
+  }
+  .acc-event-card {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+  .acc-event-art {
+    width: 48px;
+    height: 48px;
+  }
+  .statement-head {
+    flex-direction: column;
+  }
+  .statement-meta {
+    align-items: flex-start;
+  }
+}

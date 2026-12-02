@@ -25,7 +25,10 @@ import { fmtRange, fmtRangeYear, money, fmtDay } from '../lib/format.js';
 import { SectionHead, Countdown, Marquee, Accordion } from '../components/ui.jsx';
 import Poster from '../components/Poster.jsx';
 import EventCard from '../components/EventCard.jsx';
+import { Recommendations } from '../components/Loyalty.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 import { PriceTimeline } from '../components/Promenada.jsx';
+import { t } from '../lib/i18n.js';
 
 const PARTNERS = ['Banca Transilvania', 'Coca-Cola', 'eMAG', 'Lidl', 'URSUS', 'Takis', 'Jägermeister', 'OPPO', 'Mastercard', 'Orange'];
 const MEDIA = ['VOYO', 'Kiss FM', 'ELLE', 'Libertatea', 'Ringier', 'Mediafax', 'Cancan', 'Adevărul', 'Profit.ro'];
@@ -45,10 +48,10 @@ export function FestivalCard({ ev }) {
       <div className="fest-body">
         <div className="seg" role="tablist">
           <button role="tab" aria-selected={tab === '2027'} className={tab === '2027' ? 'is-on' : ''} onClick={() => setTab('2027')}>
-            Pre-sale 2027
+            {t('Pre-sale 2027')}
           </button>
           <button role="tab" aria-selected={tab === '2026'} className={tab === '2026' ? 'is-on' : ''} onClick={() => setTab('2026')}>
-            Cum a fost 2026
+            {t('Cum a fost 2026')}
           </button>
         </div>
         {tab === '2027' ? (
@@ -62,12 +65,12 @@ export function FestivalCard({ ev }) {
               </span>
             </div>
             <div className="fest-price">
-              <span className="dim small">de la</span>
+              <span className="dim small">{t('de la')}</span>
               <strong>{money(ev.priceFrom)}</strong>
             </div>
             {plan && (
               <p className="installment-pill">
-                În rate: <b>10 RON acum</b>, apoi {plan.months} × {money(plan.rate)}/lună
+                {t('În rate:')} <b>{t('{p} acum', { p: money(10) })}</b>, {t('apoi')} {plan.months} × {money(plan.rate)}/{t('lună')}
               </p>
             )}
           </div>
@@ -78,14 +81,14 @@ export function FestivalCard({ ev }) {
                 <CalendarDays size={15} /> {fmtRangeYear(ev.recap.start, ev.recap.end)}
               </span>
               <span>
-                <Sparkles size={15} /> {ev.recap.attendance} participanți
+                <Sparkles size={15} /> {ev.recap.attendance} {t('participanți')}
               </span>
             </div>
             <p className="lineup-line">{ev.recap.lineup.slice(0, 6).join(' · ')}</p>
           </div>
         )}
         <Link to={`/event/${ev.slug}`} className="btn btn-primary btn-block">
-          Cumpără bilet <ArrowRight size={18} />
+          {t('Cumpără bilet')} <ArrowRight size={18} />
         </Link>
       </div>
     </article>
@@ -94,6 +97,7 @@ export function FestivalCard({ ev }) {
 
 export default function Home() {
   const meta = useMeta();
+  const { user } = useAuth();
   const festivals = useApi('/events?category=festival');
   const beer = useApi('/events?category=berarie&limit=8');
   const venues = useApi('/venues');
@@ -114,41 +118,41 @@ export default function Home() {
         </div>
         <div className="container hero-inner">
           <span className="eyebrow eyebrow-glass">
-            <Sparkles size={14} /> Cea mai mare destinație de distracție din Europa
+            <Sparkles size={14} /> {t('Cea mai mare destinație de distracție din Europa')}
           </span>
           <h1 className="display-xl">
-            Prinde acum
+            {t('Prinde acum')}
             <br />
-            <span className="grad-text">bilete pentru 2027!</span>
+            <span className="grad-text">{t('bilete pentru 2027!')}</span>
           </h1>
           <p className="hero-sub">
-            <CalendarDays size={18} /> 24 iun. – 5 sept. 2027 <span className="dot" /> <MapPin size={18} /> Costinești
+            <CalendarDays size={18} /> {t('24 iun. – 5 sept. 2027')} <span className="dot" /> <MapPin size={18} /> Costinești
           </p>
           <div className="hero-ctas">
             <Link to="/events" className="btn btn-primary btn-lg">
-              Cumpără bilete <ArrowRight size={20} />
+              {t('Cumpără bilete')} <ArrowRight size={20} />
             </Link>
             <Link to="/promenada#rezerva" className="btn btn-glass btn-lg">
-              Promenada de la 10 lei
+              {t('Promenada de la {p}', { p: money(10) })}
             </Link>
           </div>
           <div className="hero-bottom">
             <div className="hero-count">
-              <span className="dim small">Până începe vara</span>
+              <span className="dim small">{t('Până începe vara')}</span>
               <Countdown to="2027-06-24T17:00:00" />
             </div>
             <div className="hero-stats">
               <div>
                 <strong>74</strong>
-                <span>zile de entertainment</span>
+                <span>{t('zile de entertainment')}</span>
               </div>
               <div>
                 <strong>150+</strong>
-                <span>evenimente</span>
+                <span>{t('evenimente')}</span>
               </div>
               <div>
                 <strong>6</strong>
-                <span>festivaluri</span>
+                <span>{t('festivaluri')}</span>
               </div>
             </div>
           </div>
@@ -161,44 +165,44 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <SectionHead
-            eyebrow="Promenada NIBIRU 2027"
+            eyebrow={t('Promenada NIBIRU 2027')}
             title={
               <>
-                Mare, concerte, mâncare. <span className="grad-text">De la 10 lei.</span>
+                {t('Mare, concerte, mâncare.')} <span className="grad-text">{t('De la {p}.', { p: money(10) })}</span>
               </>
             }
-            desc="Vii pe malul mării, între concerte, mâncare și distracție. Alegi ziua sau iei un bilet pe care îl folosești în orice zi din sezon."
+            desc={t('Vii pe malul mării, între concerte, mâncare și distracție. Alegi ziua sau iei un bilet pe care îl folosești în orice zi din sezon.')}
           />
           <div className="promo-grid">
             <Link to="/promenada#rezerva" className="price-card">
               <span className="price-icon">
                 <CalendarDays size={22} />
               </span>
-              <h3 className="h3">Alegi ziua</h3>
-              <p className="muted">Alegi data din calendar. Ideal dacă știi deja când vii.</p>
+              <h3 className="h3">{t('Alegi ziua')}</h3>
+              <p className="muted">{t('Alegi data din calendar. Ideal dacă știi deja când vii.')}</p>
               <div className="price-row">
-                <strong className="price-big">{meta?.currentPhase.pick ?? 10} lei</strong>
-                <span className="dim">/ zi</span>
-                <s className="dim">35 lei</s>
+                <strong className="price-big">{money(meta?.currentPhase.pick ?? 10)}</strong>
+                <span className="dim">/ {t('zi')}</span>
+                <s className="dim">{money(35)}</s>
               </div>
               <span className="link-arrow">
-                Alege ziua <ArrowRight size={16} />
+                {t('Alege ziua')} <ArrowRight size={16} />
               </span>
             </Link>
             <Link to="/promenada#rezerva" className="price-card is-hot">
-              <span className="badge-hot">Flexibil</span>
+              <span className="badge-hot">{t('Flexibil')}</span>
               <span className="price-icon">
                 <InfinityIcon size={22} />
               </span>
               <h3 className="h3">Any-Day</h3>
-              <p className="muted">Îl folosești în orice zi din sezon, fără să alegi data acum.</p>
+              <p className="muted">{t('Îl folosești în orice zi din sezon, fără să alegi data acum.')}</p>
               <div className="price-row">
-                <strong className="price-big">{meta?.currentPhase.any ?? 15} lei</strong>
-                <span className="dim">/ zi</span>
-                <s className="dim">35 lei</s>
+                <strong className="price-big">{money(meta?.currentPhase.any ?? 15)}</strong>
+                <span className="dim">/ {t('zi')}</span>
+                <s className="dim">{money(35)}</s>
               </div>
               <span className="link-arrow">
-                Ia Any-Day <ArrowRight size={16} />
+                {t('Ia Any-Day')} <ArrowRight size={16} />
               </span>
             </Link>
             <div className="promo-side">
@@ -206,8 +210,8 @@ export default function Home() {
               <a href="https://studenti.nibiru.net" target="_blank" rel="noreferrer" className="student-banner">
                 <GraduationCap size={22} />
                 <span>
-                  <strong>Ești student în România?</strong>
-                  <span className="dim small">Acces gratuit pe Promenadă, fără consumație minimă.</span>
+                  <strong>{t('Ești student în România?')}</strong>
+                  <span className="dim small">{t('Acces gratuit pe Promenadă, fără consumație minimă.')}</span>
                 </span>
                 <ArrowUpRight size={18} />
               </a>
@@ -220,10 +224,10 @@ export default function Home() {
       <section className="section section-glow" id="presale-festivals">
         <div className="container">
           <SectionHead
-            eyebrow="Festivaluri 2027"
-            title="Șase festivaluri. O singură vară."
-            desc="Plătești 10 lei acum și blochezi prețul, restul în rate lunare."
-            action={{ to: '/events?category=festival', label: 'Toate festivalurile' }}
+            eyebrow={t('Festivaluri 2027')}
+            title={t('Șase festivaluri. O singură vară.')}
+            desc={t('Plătești {p} acum și blochezi prețul, restul în rate lunare.', { p: money(10) })}
+            action={{ to: '/events?category=festival', label: t('Toate festivalurile') }}
           />
           <div className="fest-grid">
             {festivals.data?.items.map((ev) => (
@@ -234,10 +238,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ------------------------------------------------ RECOMANDĂRI (cont) */}
+      {user && (
+        <section className="section">
+          <Recommendations limit={8} />
+        </section>
+      )}
+
       {/* ------------------------------------------------ BERĂRIA */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="Powered by URSUS" title="Evenimente Berăria NIBIRU" action={{ to: '/events?category=berarie', label: 'Vezi toate evenimentele' }} />
+          <SectionHead eyebrow="Powered by URSUS" title={t('Evenimente Berăria NIBIRU')} action={{ to: '/events?category=berarie', label: t('Vezi toate evenimentele') }} />
         </div>
         <div className="h-scroll container-bleed">
           {beer.data?.items.map((ev) => (
@@ -249,27 +260,27 @@ export default function Home() {
       {/* ------------------------------------------------ UN LOC */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="Un loc. Mii de experiențe." title="Alege-ți vara" align="center" />
+          <SectionHead eyebrow={t('Un loc. Mii de experiențe.')} title={t('Alege-ți vara')} align="center" />
           <div className="split-cards">
             <Link to="/promenada" className="split-card">
               <Poster palette={['#ff8a5b', '#ff3d77', '#5b2cff']} seed="promenada-split" />
               <div className="split-content">
-                <span className="glass-chip">Zilnic de la 17:00</span>
+                <span className="glass-chip">{t('Zilnic de la 17:00')}</span>
                 <h3 className="display-md">Promenada NIBIRU</h3>
-                <p>Concerte zilnice, 30+ restaurante, atracții și nopți tematice. Copiii sub 5 ani intră gratuit.</p>
+                <p>{t('Concerte zilnice, 30+ restaurante, atracții și nopți tematice. Copiii sub 5 ani intră gratuit.')}</p>
                 <span className="btn btn-light">
-                  Descoperă Promenada <ArrowUpRight size={18} />
+                  {t('Descoperă Promenada')} <ArrowUpRight size={18} />
                 </span>
               </div>
             </Link>
             <Link to="/events" className="split-card">
               <Poster palette={['#21d4fd', '#7b5cff', '#ff4fd8']} seed="festivals-split" />
               <div className="split-content">
-                <span className="glass-chip">150+ evenimente</span>
-                <h3 className="display-md">Festivaluri și evenimente</h3>
-                <p>Galaxia, Nebula X, Rock Days, K-Pop Days, STARDUST, Retrograde și concerte în fiecare seară.</p>
+                <span className="glass-chip">150+ {t('evenimente')}</span>
+                <h3 className="display-md">{t('Festivaluri și evenimente')}</h3>
+                <p>{t('Galaxia, Nebula X, Rock Days, K-Pop Days, STARDUST, Retrograde și concerte în fiecare seară.')}</p>
                 <span className="btn btn-light">
-                  Vezi evenimentele <ArrowUpRight size={18} />
+                  {t('Vezi evenimentele')} <ArrowUpRight size={18} />
                 </span>
               </div>
             </Link>
@@ -280,7 +291,7 @@ export default function Home() {
       {/* ------------------------------------------------ LOCATIONS BENTO */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="6 locații. Un univers." title="Explorează locațiile noastre" action={{ to: '/locations', label: 'Toate locațiile' }} />
+          <SectionHead eyebrow={t('6 locații. Un univers.')} title={t('Explorează locațiile noastre')} action={{ to: '/locations', label: t('Toate locațiile') }} />
           <div className="bento">
             {venues.data?.map((v, i) => (
               <Link key={v.slug} to={v.link || `/location/${v.slug}`} className={`bento-item bento-${i}`}>
@@ -309,11 +320,11 @@ export default function Home() {
               [FerrisWheel, 'Parc de distracții', 'roată gigant, zipline, Roller Rink, VR'],
               [Play, '74 de zile', 'de entertainment non-stop'],
               [ShieldCheck, 'Zonă sigură', 'complet împrejmuită și monitorizată 24/7'],
-            ].map(([Icon, t, d]) => (
-              <div key={t} className="feature">
+            ].map(([Icon, title, d]) => (
+              <div key={title} className="feature">
                 <Icon size={22} />
-                <strong>{t}</strong>
-                <span className="muted small">{d}</span>
+                <strong>{t(title)}</strong>
+                <span className="muted small">{t(d)}</span>
               </div>
             ))}
           </div>
@@ -325,9 +336,9 @@ export default function Home() {
         <div className="container">
           <div className="getthere">
             <div>
-              <span className="eyebrow">Cum ajungi la NIBIRU</span>
-              <h2 className="h2">Între Costinești și Tuzla, pe malul Mării Negre.</h2>
-              <p className="muted">Acces direct din DN39 și din Costinești. Cam 3 ore de mers cu mașina din București.</p>
+              <span className="eyebrow">{t('Cum ajungi la NIBIRU')}</span>
+              <h2 className="h2">{t('Între Costinești și Tuzla, pe malul Mării Negre.')}</h2>
+              <p className="muted">{t('Acces direct din DN39 și din Costinești. Cam 3 ore de mers cu mașina din București.')}</p>
               <div className="transport-chips">
                 {[
                   [Car, 'Mașină'],
@@ -336,7 +347,7 @@ export default function Home() {
                   [Plane, 'Avion'],
                 ].map(([Icon, l]) => (
                   <Link key={l} to="/cum-ajungi" className="t-chip">
-                    <Icon size={18} /> {l}
+                    <Icon size={18} /> {t(l)}
                   </Link>
                 ))}
               </div>
@@ -348,7 +359,7 @@ export default function Home() {
                   <MapPin size={18} /> Google Maps
                 </a>
                 <Link to="/cum-ajungi" className="btn btn-primary">
-                  Ghidul complet <ArrowRight size={18} />
+                  {t('Ghidul complet')} <ArrowRight size={18} />
                 </Link>
               </div>
             </div>
@@ -392,20 +403,20 @@ export default function Home() {
         <div className="container">
           <div className="app-promo">
             <div>
-              <span className="eyebrow">Aplicația NIBIRU este live</span>
-              <h2 className="h2">Biletele, harta și programul — în buzunar.</h2>
-              <p className="muted">Primești notificări pentru concertele tale preferate, îți vezi biletele offline și găsești rapid drumul pe Promenadă.</p>
+              <span className="eyebrow">{t('Aplicația NIBIRU este live')}</span>
+              <h2 className="h2">{t('Biletele, harta și programul — în buzunar.')}</h2>
+              <p className="muted">{t('Primești notificări pentru concertele tale preferate, îți vezi biletele offline și găsești rapid drumul pe Promenadă.')}</p>
               <div className="btn-row">
                 <a className="store-btn" href="https://apps.apple.com/us/app/nibiru/id6787697821" target="_blank" rel="noreferrer">
                   <Smartphone size={20} />
                   <span>
-                    <small>Descarcă din</small>App Store
+                    <small>{t('Descarcă din')}</small>App Store
                   </span>
                 </a>
                 <a className="store-btn" href="https://play.google.com/store/apps/details?id=com.nibiru.nibiru" target="_blank" rel="noreferrer">
                   <Play size={20} />
                   <span>
-                    <small>Disponibil pe</small>Google Play
+                    <small>{t('Disponibil pe')}</small>Google Play
                   </span>
                 </a>
               </div>
@@ -413,12 +424,12 @@ export default function Home() {
             <div className="phone-mock" aria-hidden="true">
               <div className="phone-screen">
                 <div className="phone-notch" />
-                <span className="dim small">Diseară pe Center Stage</span>
+                <span className="dim small">{t('Diseară pe Center Stage')}</span>
                 <strong>Irina Rimes</strong>
                 <span className="glass-chip">22:00 · 24 iun</span>
                 <Poster palette={['#ff8a5b', '#ff3d77', '#5b2cff']} seed="app-mock" className="phone-poster" />
                 <div className="phone-ticket">
-                  <span>Bilet Promenadă</span>
+                  <span>{t('Bilet Promenadă')}</span>
                   <b>NB-7F2A-19C4</b>
                 </div>
               </div>
@@ -431,11 +442,11 @@ export default function Home() {
       <section className="section">
         <div className="container faq-home">
           <div>
-            <span className="eyebrow">Trebuie să știi</span>
-            <h2 className="h2">Întrebări frecvente</h2>
-            <p className="muted">Tot ce trebuie să știi înainte să vii la NIBIRU.</p>
+            <span className="eyebrow">{t('Trebuie să știi')}</span>
+            <h2 className="h2">{t('Întrebări frecvente')}</h2>
+            <p className="muted">{t('Tot ce trebuie să știi înainte să vii la NIBIRU.')}</p>
             <Link to="/intrebari-frecvente" className="btn btn-glass">
-              Toate întrebările <ArrowRight size={18} />
+              {t('Toate întrebările')} <ArrowRight size={18} />
             </Link>
           </div>
           {faq.data && <Accordion items={faq.data.slice(0, 5)} defaultOpen="g1" />}
@@ -445,7 +456,7 @@ export default function Home() {
       {/* ------------------------------------------------ NEWS */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="Nibiru NEWS" title="Noutăți" action={{ to: '/noutati', label: 'Toate articolele' }} />
+          <SectionHead eyebrow="Nibiru NEWS" title={t('Noutăți')} action={{ to: '/noutati', label: t('Toate articolele') }} />
           <div className="news-grid">
             {news.data?.map((a) => (
               <Link key={a.slug} to={`/article/${a.slug}`} className="news-card">
@@ -464,12 +475,12 @@ export default function Home() {
       {/* ------------------------------------------------ PARTNERS */}
       <section className="section partners">
         <div className="container">
-          <p className="eyebrow center">Parteneri NIBIRU</p>
+          <p className="eyebrow center">{t('Parteneri NIBIRU')}</p>
         </div>
         <Marquee items={PARTNERS} speed={45} className="marquee-logos" />
         <div className="container">
           <p className="eyebrow center" style={{ marginTop: 36 }}>
-            Parteneri media
+            {t('Parteneri media')}
           </p>
         </div>
         <Marquee items={MEDIA} speed={50} className="marquee-logos is-reverse" />

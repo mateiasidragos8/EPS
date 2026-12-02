@@ -1,49 +1,135 @@
+import { useEffect, useRef, useState } from 'react';
+import QRCode from 'qrcode';
+import { Lock, ShieldCheck, Sparkles, WifiOff, Award, Gift } from 'lucide-react';
 import Poster from './Poster.jsx';
-import { fmtDay } from '../lib/format.js';
+import { fmtDay, fmtLong } from '../lib/format.js';
+import { qrPayload } from '../lib/totp.js';
+import { t, getLocale } from '../lib/i18n.js';
 
-// Model vizual derivat din cod (decorativ). În producție se înlocuiește cu QR-ul real emis de platforma de ticketing.
-function CodePattern({ code }) {
-  let h = 0;
-  for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const cells = [];
-  for (let i = 0; i < 81; i++) {
-    h = (h * 1103515245 + 12345) >>> 0;
-    cells.push((h >>> 16) & 1);
-  }
+/** QR dinamic: se recalculează local la fiecare 15 secunde (fără internet), deci o captură de ecran expiră. */
+export function DynamicQR({ ticket, size = 220 }) {
+  const [state, setState] = useState({ url: null, expiresIn: ticket.qr?.step || 15 });
+  const last = useRef(null);
+
+  useEffect(() => {
+    if (!ticket.qr) return undefined;
+    let alive = true;
+    const tick = async () => {
+      try {
+        const { payload, expiresIn } = await qrPayload(ticket.id, ticket.qr.secret, ticket.qr.step);
+        if (!alive) return;
+        if (payload !== last.current) {
+          last.current = payload;
+          const url = await QRCode.toDataURL(payload, { margin: 1, width: size * 2, errorCorrectionLevel: 'M', color: { dark: '#0b0717', light: '#ffffff' } });
+          if (alive) setState({ url, expiresIn, payload });
+        } else setState((s) => ({ ...s, expiresIn }));
+      } catch {
+        /* WebCrypto indisponibil (ex. http fără localhost) */
+      }
+    };
+    tick();
+    const t = setInterval(tick, 1000);
+    return () => {
+      alive = false;
+      clearInterval(t);
+    };
+  }, [ticket.id, ticket.qr, size]);
+
+  const pct = (state.expiresIn / (ticket.qr?.step || 15)) * 100;
   return (
-    <svg viewBox="0 0 9 9" className="code-pattern" aria-hidden="true" shapeRendering="crispEdges">
-      {cells.map((on, i) => (on ? <rect key={i} x={i % 9} y={Math.floor(i / 9)} width="1" height="1" /> : null))}
-      {[
-        [0, 0],
-        [6, 0],
-        [0, 6],
-      ].map(([x, y]) => (
-        <g key={`${x}${y}`}>
-          <rect x={x} y={y} width="3" height="3" fill="currentColor" />
-          <rect x={x + 0.6} y={y + 0.6} width="1.8" height="1.8" fill="#fff" />
-          <rect x={x + 1.1} y={y + 1.1} width="0.8" height="0.8" fill="currentColor" />
-        </g>
-      ))}
-    </svg>
+    <div className="dqr">
+      <div className="dqr-frame" style={{ '--pct': `${pct}%` }}>
+        {state.url ? <img src={state.url} alt={`${t('Cod QR bilet')} ${ticket.code}`} width={size} height={size} /> : <div className="dqr-placeholder" style={{ width: size, height: size }} />}
+        <span className="dqr-scan" aria-hidden="true" />
+      </div>
+      <div className="dqr-meta">
+        <span className="with-icon small">
+          <ShieldCheck size={14} /> {t('Se schimbă în {n}s', { n: state.expiresIn })}
+        </span>
+        <span className="with-icon dim small">
+          <WifiOff size={13} /> {t('Funcționează și offline')}
+        </span>
+      </div>
+    </div>
   );
 }
 
-export default function TicketCard({ ticket, palette }) {
+const STATUS = {
+  listed: { label: 'Listat la revânzare', tone: 'warn' },
+  resold: { label: 'Revândut', tone: 'muted' },
+  voided: { label: 'Anulat', tone: 'muted' },
+  refunded: { label: 'Rambursat', tone: 'muted' },
+};
+
+export default function TicketCard({ ticket, palette, children, showQr = true }) {
+  const scanned = ticket.scans?.length > 0;
+  const st = STATUS[ticket.status];
   return (
-    <div className="ticket">
-      <Poster palette={palette || ['#ff8a5b', '#ff3d77', '#5b2cff']} seed={ticket.title} className="ticket-art" horizon={false}>
+    <div className={`ticket ${scanned ? 'is-live' : ''}`}>
+      <Poster palette={palette || ['#ff8a5b', '#ff3d77', '#5b2cff']} seed={ticket.eventSlug || ticket.title} className="ticket-art" horizon={false}>
+        <div className="ticket-art-top">
+          <span className="ticket-kind">{ticket.kind === 'event' ? t('Bilet') : ticket.kind === 'promenada' ? t('Promenadă') : ticket.kind === 'experience' ? t('Experiență') : 'Voucher'}</span>
+          {scanned && (
+            <span className="ticket-live">
+              <Sparkles size={12} /> {t('Pass viu')}
+            </span>
+          )}
+          {st && <span className={`ticket-status is-${st.tone}`}>{t(st.label)}</span>}
+          {ticket.companionOf && <span className="ticket-status is-ok">{t('Însoțitor')}</span>}
+        </div>
         <strong className="ticket-title">{ticket.title}</strong>
       </Poster>
       <div className="ticket-body">
-        <span className="muted small">{ticket.label}</span>
-        {ticket.dates?.length > 0 && <span className="dim small">{ticket.dates.map(fmtDay).join(' · ')}</span>}
-        <div className="ticket-code">
-          <CodePattern code={ticket.code} />
-          <span>
-            <span className="dim small">Cod bilet</span>
-            <strong>{ticket.code}</strong>
-          </span>
-        </div>
+        <span className="ticket-tier">{t(ticket.tierName || ticket.label || '')}</span>
+        {ticket.dates?.length > 0 ? <span className="dim small">{ticket.dates.map(fmtDay).join(' · ')}</span> : ticket.start ? <span className="dim small">{fmtLong(ticket.start)}</span> : null}
+
+        {showQr && ticket.status === 'valid' && (
+          <div className="ticket-qr">
+            {ticket.qr ? (
+              <DynamicQR ticket={ticket} size={176} />
+            ) : (
+              <div className="qr-locked">
+                <Lock size={22} />
+                <span>
+                  <strong>{t('QR-ul apare cu 48h înainte')}</strong>
+                  <span className="dim small">{ticket.revealAt ? `${t('din')} ${new Date(ticket.revealAt).toLocaleString(getLocale().locale, { dateStyle: 'medium', timeStyle: 'short' })}` : t('înainte de eveniment')}. {t('Așa o captură de ecran nu are valoare.')}</span>
+                </span>
+              </div>
+            )}
+            <span className="ticket-code">
+              {t('Cod')} <b>{ticket.code}</b>
+            </span>
+          </div>
+        )}
+
+        {ticket.livePass && (
+          <div className="live-pass">
+            <span className="eyebrow">
+              <Sparkles size={13} /> {t('Beneficii deblocate')}
+            </span>
+            <ul>
+              {ticket.livePass.perks.map((p) => (
+                <li key={p.id}>
+                  <Gift size={14} />
+                  <span>
+                    <strong>{t(p.label)}</strong>
+                    {p.value && <span className="dim small"> · {t(p.value)}</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {ticket.livePass.badges?.length > 0 && (
+              <div className="badges">
+                {ticket.livePass.badges.map((b) => (
+                  <span key={b.id} className="badge-chip" title={t(b.desc)}>
+                    <Award size={13} /> {t(b.label)}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        {children}
       </div>
     </div>
   );

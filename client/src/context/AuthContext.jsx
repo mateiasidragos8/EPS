@@ -30,8 +30,9 @@ export function AuthProvider({ children }) {
     storage.remove('nb_token');
     setUser(null);
   }, []);
+  const refresh = useCallback(() => api('/auth/me').then(({ user: u }) => setUser(u)).catch(() => {}), []);
 
-  const value = useMemo(() => ({ user, ready, login, register, logout }), [user, ready, login, register, logout]);
+  const value = useMemo(() => ({ user, ready, login, register, logout, refresh, setUser }), [user, ready, login, register, logout, refresh]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

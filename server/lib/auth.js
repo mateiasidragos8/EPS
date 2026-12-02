@@ -4,7 +4,8 @@ import { fail, shortCode } from './http.js';
 
 export const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-schimba-ma-in-productie';
 export const ADMIN_KEY = process.env.ADMIN_KEY || 'nibiru-admin';
-export const DEMO_MODE = process.env.NODE_ENV !== 'production' || process.env.DEMO_MODE === '1';
+// trim: valorile setate din unele terminale (ex. PowerShell) pot avea un \r la final
+export const DEMO_MODE = process.env.NODE_ENV !== 'production' || process.env.DEMO_MODE?.trim() === '1';
 
 if (process.env.NODE_ENV === 'production') {
   if (!process.env.JWT_SECRET) console.warn('⚠️  Setează JWT_SECRET în producție.');
